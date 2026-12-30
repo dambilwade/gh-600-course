@@ -10,5 +10,5 @@ def compute_priority(severity: str, customer_facing: bool, opened_at: datetime, 
     if customer_facing:
         level = max(level - 1, 1)
     if in_maintenance:
-        level += 1
-    return f"P{min(max(level, 1), 4)}"
+        level = min(level + 1, 4)
+    return f"P{level}"
